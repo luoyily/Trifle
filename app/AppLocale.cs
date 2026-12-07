@@ -11,6 +11,11 @@ public partial class AppLocale : Node
 {
     private static AppLocale _instance;
     private string _osLocale = "";
+    private Theme _theme;
+    private Font _defaultFont;
+    private Font _headingFont;
+    private Font _japaneseDefaultFont;
+    private Font _japaneseHeadingFont;
 
     // Fired after every locale change. The engine's NOTIFICATION_TRANSLATION_CHANGED proves
     // unreliable for runtime switches outside Control auto-translation, so composed strings
@@ -32,7 +37,15 @@ public partial class AppLocale : Node
         _osLocale = TranslationServer.GetLocale();
     }
 
-    public override void _Ready() => Apply(Load());
+    public override void _Ready()
+    {
+        _theme = ResourceLoader.Load<Theme>("res://app/theme/trifle_theme.tres");
+        _defaultFont = _theme.DefaultFont;
+        _headingFont = _theme.GetFont("font", "SectionHeader");
+        _japaneseDefaultFont = _theme.GetFont("font", "TrifleJapaneseFont");
+        _japaneseHeadingFont = _theme.GetFont("font", "TrifleJapaneseMediumFont");
+        Apply(Load());
+    }
 
     // Translation helper for compositions, OptionButton items and Window titles. Raw Control
     // property assignments do not need it — the engine translates those by itself.
@@ -43,10 +56,11 @@ public partial class AppLocale : Node
         menu.AddItem("Auto");
         menu.AddItem("简体中文");
         menu.AddItem("English");
-        menu.Select(Load() switch { "zh" => 1, "en" => 2, _ => 0 });
+        menu.AddItem("日本語");
+        menu.Select(Load() switch { "zh" => 1, "en" => 2, "ja" => 3, _ => 0 });
         menu.ItemSelected += index =>
         {
-            string value = index switch { 1 => "zh", 2 => "en", _ => "auto" };
+            string value = index switch { 1 => "zh", 2 => "en", 3 => "ja", _ => "auto" };
             _instance.Apply(value);
             Save(value);
         };
@@ -58,8 +72,16 @@ public partial class AppLocale : Node
         {
             "zh" => "zh",
             "en" => "en",
+            "ja" => "ja",
             _ => _osLocale.Length > 0 ? _osLocale : "zh",
         });
+        bool japanese = TranslationServer.GetLocale().StartsWith("ja", StringComparison.OrdinalIgnoreCase);
+        _theme.DefaultFont = japanese ? _japaneseDefaultFont : _defaultFont;
+        Font headingFont = japanese ? _japaneseHeadingFont : _headingFont;
+        _theme.SetFont("font", "SectionHeader", headingFont);
+        _theme.SetFont("font", "EffectHeader", headingFont);
+        _theme.SetFont("font", "BrandLabel", headingFont);
+        _theme.SetFont("font", "PanelTitle", headingFont);
         LanguageChanged?.Invoke();
     }
 
