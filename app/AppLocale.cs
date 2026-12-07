@@ -40,6 +40,7 @@ public partial class AppLocale : Node
     public override void _Ready()
     {
         _theme = ResourceLoader.Load<Theme>("res://app/theme/trifle_theme.tres");
+        GetTree().Root.Theme = _theme;
         _defaultFont = _theme.DefaultFont;
         _headingFont = _theme.GetFont("font", "SectionHeader");
         _japaneseDefaultFont = _theme.GetFont("font", "TrifleJapaneseFont");

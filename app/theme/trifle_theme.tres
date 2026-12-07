@@ -309,11 +309,13 @@ font_weight = 600
 
 [sub_resource type="FontVariation" id="ja_regular"]
 base_font = ExtResource("font_jp")
-variation_opentype = {"wght": 400}
+variation_opentype = {"wght": 800}
+variation_embolden = 1.2
 
 [sub_resource type="FontVariation" id="ja_medium"]
 base_font = ExtResource("font_jp")
-variation_opentype = {"wght": 600}
+variation_opentype = {"wght": 900}
+variation_embolden = 1.2
 
 [resource]
 default_font = SubResource("regular")
