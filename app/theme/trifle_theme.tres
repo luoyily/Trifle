@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=42 format=3]
+[gd_resource type="Theme" load_steps=44 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/icons/ui/arrow_down.svg" id="arrow_down"]
 [ext_resource type="Texture2D" path="res://assets/icons/ui/arrow_up.svg" id="arrow_up"]
@@ -306,9 +306,21 @@ font_weight = 400
 font_names = PackedStringArray("Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", "sans-serif")
 font_weight = 600
 
+[sub_resource type="SystemFont" id="ja_regular"]
+font_names = PackedStringArray("Yu Gothic UI", "Meiryo", "Hiragino Sans", "Noto Sans CJK JP", "sans-serif")
+font_weight = 400
+allow_system_fallback = true
+
+[sub_resource type="SystemFont" id="ja_medium"]
+font_names = PackedStringArray("Yu Gothic UI", "Meiryo", "Hiragino Sans", "Noto Sans CJK JP", "sans-serif")
+font_weight = 600
+allow_system_fallback = true
+
 [resource]
 default_font = SubResource("regular")
 default_font_size = 15
+TrifleJapaneseFont/fonts/font = SubResource("ja_regular")
+TrifleJapaneseMediumFont/fonts/font = SubResource("ja_medium")
 Label/colors/font_color = Color(0.901961, 0.890196, 0.925490, 1)
 Label/colors/font_hover_color = Color(0.901961, 0.890196, 0.925490, 1)
 Label/colors/font_pressed_color = Color(0.901961, 0.890196, 0.925490, 1)

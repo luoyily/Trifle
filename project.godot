@@ -36,7 +36,7 @@ theme/custom="res://app/theme/trifle_theme.tres"
 
 [internationalization]
 
-locale/translations=PackedStringArray("res://app/locale/translations.en.translation")
+locale/translations=PackedStringArray("res://app/locale/translations.en.translation", "res://app/locale/translations.ja.translation")
 locale/fallback="zh"
 
 [physics]
